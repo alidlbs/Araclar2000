@@ -26,10 +26,10 @@ jobs:
       - name: Capacitor projesini olustur
         run: |
           npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor/geolocation@6
           mkdir -p www
           cp index.html www/index.html
-          npx cap init "Ezan vakti v2" com.ezan.vaktiv2 --web-dir www
+          npx cap init "Süper Alet Çantası 2000" com.app.superaletcantasi2000 --web-dir www
           npx cap add android
           npx cap sync android
 
@@ -38,7 +38,7 @@ jobs:
           python3 - <<'EOF'
           p = 'android/app/src/main/AndroidManifest.xml'
           s = open(p).read()
-          for i in ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE', 'WAKE_LOCK']:
+          for i in ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK', 'CAMERA', 'FLASHLIGHT', 'VIBRATE', 'ACCESS_FINE_LOCATION', 'INTERNET']:
               if i not in s:
                   s = s.replace('</manifest>',
                       '    <uses-permission android:name="android.permission.%s" />\n</manifest>' % i)
@@ -57,3 +57,4 @@ jobs:
           tag_name: surum-${{ github.run_number }}
           name: Surum ${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
+          
