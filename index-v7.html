@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#008080">
+<title>Süper Alet Çantası 2000</title>
+<style>
+body{margin:0;padding:6px;font:13px Verdana,Tahoma,sans-serif;background:#008080 radial-gradient(#00a0a0 1px,transparent 1px) 0 0/6px 6px;color:#000}
+.w{border:2px outset #fff;background:#c0c0c0;margin:8px auto;max-width:640px;box-shadow:3px 3px 0 #000}
+.tb{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 6px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.bd{padding:8px}
+button{font:12px Tahoma;background:#c0c0c0;border:2px outset #fff;padding:4px 10px;margin:2px;cursor:pointer}
+button:active{border-style:inset}
+input,select,textarea{border:2px inset #fff;font:13px Verdana;padding:3px;max-width:100%;box-sizing:border-box}
+label{display:block;margin:4px 0}
+.out{border:2px inset #fff;background:#fff;padding:6px;margin-top:8px;min-height:22px;font:13px "Courier New",monospace;white-space:pre-wrap;word-break:break-word}
+a{color:#00f;cursor:pointer}a:visited{color:#808}
+.g{columns:2;column-gap:8px}.g a{display:block;margin:2px 0}
+h1{font:bold 22px "Times New Roman",serif;text-align:center;margin:4px;color:#ff0;text-shadow:2px 2px #f00}
+.bl{animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+marquee{background:#000;color:#0f0;font:12px "Courier New",monospace;padding:2px}
+fieldset{border:2px groove #fff;margin:6px 0}legend{color:#00008b;font-weight:bold}
+#dis{position:fixed;bottom:2px;left:4px;right:4px;font-size:9px;opacity:.45;text-align:center;pointer-events:none;color:#fff}
+#ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;align-items:center;justify-content:center;font:bold 20px Verdana;color:#000}
+.big{font:bold 40px "Courier New",monospace;text-align:center}
+.lv{position:relative;height:200px;border:2px inset #fff;background:#cfc;overflow:hidden}
+.lv i{position:absolute;width:40px;height:40px;border-radius:50%;background:#f80;border:2px solid #000;margin:-20px}
+.ymlbox{width:100%;min-height:260px;font:12px "Courier New",monospace;background:#111;color:#0f0;padding:8px;box-sizing:border-box}
+.badge{display:inline-block;background:#000080;color:#fff;padding:1px 6px;margin:2px;font-size:11px;border-radius:2px}
+
+.yml-mod{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.yml-mod .ym-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.yml-mod .ym-title{font-size:15px;font-weight:700;color:#38bdf8}
+.yml-mod .ym-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.yml-mod .ym-card{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:8px}
+.yml-mod .ym-card small{display:block;color:#94a3b8;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.yml-mod .ym-card b{font-size:12px;color:#f8fafc;word-break:break-all}
+.yml-mod .ym-drop{border:2px dashed #475569;background:#1e293b;border-radius:8px;padding:12px;text-align:center;margin-bottom:10px;cursor:pointer;transition:.15s}
+.yml-mod .ym-drop:hover,.yml-mod .ym-drop.drag{border-color:#38bdf8;background:#0c4a6e33}
+.yml-mod .ym-drop input[type=file]{display:none}
+.yml-mod textarea.ym-src{width:100%;background:#020617;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:8px;font:12px ui-monospace,Consolas,monospace;margin-bottom:8px;resize:vertical}
+.yml-mod .ym-perms{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.yml-mod .ym-pill{background:#1e293b;border:1px solid #475569;color:#94a3b8;padding:4px 9px;border-radius:99px;font-size:11px;cursor:pointer;user-select:none;transition:.15s}
+.yml-mod .ym-pill.on{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+.yml-mod .ym-codewrap{background:#020617;border:1px solid #334155;border-radius:8px;overflow:hidden;margin-top:10px}
+.yml-mod .ym-codebar{background:#1e293b;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;font-size:12px;color:#94a3b8}
+.yml-mod .ym-btn{background:#2563eb;color:#fff;border:none;border-radius:5px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;margin:2px}
+.yml-mod .ym-btn:hover{background:#1d4ed8}
+.yml-mod .ym-btn.sec{background:#334155;color:#e2e8f0}
+.yml-mod .ym-btn.sec:hover{background:#475569}
+.yml-mod .ym-btn.ok{background:#16a34a}
+.yml-mod textarea.ym-out{width:100%;min-height:260px;background:#020617;color:#4ade80;border:none;padding:10px;font:12px/1.45 ui-monospace,Consolas,monospace;box-sizing:border-box;resize:vertical}
+.yml-mod .ym-note{font-size:11px;color:#94a3b8;margin-top:4px}
+
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;columns:auto}
+.g a.ti{display:flex;align-items:center;gap:6px;padding:5px 6px;background:#dfdfdf;border:2px outset #fff;color:#000;text-decoration:none;font-size:12px;line-height:1.2}
+.g a.ti:active{border-style:inset}
+.g a.ti .ic{width:26px;height:26px;min-width:26px;display:flex;align-items:center;justify-content:center;background:#000080;color:#fff;border:1px inset #fff;font-size:14px;border-radius:3px}
+
+.g a.ti .ic{width:38px;height:26px;min-width:38px;display:flex;align-items:center;justify-content:center;background:#0c0c0c;color:#00ff66;border:1px solid #333;font:bold 11px/1 "Courier New",Consolas,monospace;border-radius:2px;letter-spacing:-0.3px;box-shadow:inset 0 0 4px #003311}
+.g a.ti{background:#c0c0c0;border:2px outset #fff;color:#000}
+.g a.ti:hover .ic{background:#001a0d;color:#66ff99;border-color:#00cc55}
+
+:root{
+  --bg:#008080;--bg2:#00a0a0;--win:#c0c0c0;--tb1:#000080;--tb2:#1084d0;--tbtxt:#fff;
+  --txt:#000;--btn:#c0c0c0;--out:#fff;--icbg:#0c0c0c;--icfg:#00ff66;--fs:13px;
+  --ff:Verdana,Tahoma,sans-serif;
+}
+body{background:var(--bg) radial-gradient(var(--bg2) 1px,transparent 1px) 0 0/6px 6px !important;color:var(--txt) !important;font-family:var(--ff) !important;font-size:var(--fs) !important}
+.w{background:var(--win) !important;color:var(--txt) !important}
+.tb{background:linear-gradient(90deg,var(--tb1),var(--tb2)) !important;color:var(--tbtxt) !important}
+button{background:var(--btn) !important;color:var(--txt) !important;font-family:var(--ff) !important}
+input,select,textarea{font-family:var(--ff) !important;font-size:calc(var(--fs) * 0.98) !important}
+.out{background:var(--out) !important;color:var(--txt) !important;font-size:calc(var(--fs) * 0.95) !important}
+.g a.ti{background:var(--btn) !important;color:var(--txt) !important;font-size:calc(var(--fs) * 0.92) !important}
+.g a.ti .ic{background:var(--icbg) !important;color:var(--icfg) !important}
+fieldset legend{color:var(--tb1) !important}
+.cfg-sec{border:2px groove #fff;padding:6px;margin:6px 0}
+.cfg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cfg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;flex-wrap:wrap}
+.cfg-list{max-height:220px;overflow-y:auto;border:2px inset #fff;background:var(--out);padding:4px;margin-top:4px}
+.cfg-item{display:flex;align-items:center;gap:6px;padding:2px 4px;font-size:12px;border-bottom:1px dotted #888}
+.cfg-item:last-child{border-bottom:none}
+.cfg-item input[type=checkbox]{margin:0}
+
+.g a.ti .ic-svg{display:flex;align-items:center;justify-content:center;width:40px;height:30px;min-width:40px;line-height:0}
+.g a.ti .ic-svg svg{display:block;width:40px;height:30px}
+</style></head><body>
+<h1>★ SÜPER ALET ÇANTASI 2000 ★</h1>
+<marquee>*** Hoş geldiniz! 101 adet farklı alet ve Otomatik APK YML Oluşturucu bir arada *** İnternet gerektirmez ***</marquee>
+<div class="w"><div class="tb"><span>🛠 Alet Çantası</span><span>
+<button id="btnCfg" style="padding:0 6px" onclick="openCfg()">⚙ Ayarlar</button><button id="ad" style="display:none;padding:0 6px">Ana Ekrana Ekle</button></span></div>
+<div class="bd" id="menu"></div></div>
+<div class="w" id="win" style="display:none"><div class="tb"><span id="wt"></span><button onclick="back()" style="padding:0 6px">X</button></div>
+<div class="bd"><div id="wb"></div></div></div>
+<div class="w"><div class="bd" style="text-align:center;font-size:11px">Ziyaretçi: <b id="cnt" style="background:#000;color:#0f0;padding:1px 4px;font-family:monospace"></b> <span class="bl">• YENİ •</span> Otomatik APK YML Oluşturucu entegre edildi!</div></div>
+<div id="ov" onclick="this.style.display='none'"></div>
+<div id="hint" class="w" style="display:none"><div class="tb">Ana Ekrana Ekle</div><div class="bd">Tarayıcı menüsünden (⋮ veya paylaş) "Ana ekrana ekle" seçeneğini kullanın.<br><button onclick="this.parentNode.parentNode.style.display='none'">Tamam</button></div></div>
+<div id="dis">Bu araçların sonuçları yaklaşık değerlerdir; ciddi iş, güvenlik ve elektrik tesisatı kararlarında resmî standartlara ve yetkili kişilere danışın.</div>
+<script>
+window.onerror=function(m,u,l){var d=document.createElement('div');d.style.cssText='background:#fff;color:#c00;border:2px solid #c00;padding:6px;margin:6px;font:12px monospace';d.textContent='HATA: '+m+' (satır '+l+')';document.body.insertBefore(d,document.body.firstChild)};
+const $=s=>document.querySelector(s),P=parseFloat,T=[];let CL=[];
+const F=(c,n,f,fn)=>T.push({c,n,f,fn}),U=(c,n,ui)=>T.push({c,n,ui});
+const td=()=>new Date().toISOString().slice(0,10),pad=x=>String(x).padStart(2,'0');
+const fx=x=>Number.isFinite(x)?Math.round(x*1e4)/1e4:'Hata';
+function fld(s){let l=s,d='',t='number',o;
+ if(s.includes('|')){[l,o]=s.split('|');o=o.split(',')}
+ else if(s.includes('=')){[l,d]=s.split('=')}
+ else if(s.includes(':')){[l,t]=s.split(':');if(t=='d'){t='date';d=td()}else t='text'}
+ return o?`<label>${l}<br><select>${o.map((x,j)=>`<option value=${j}>${x}</option>`).join('')}</select></label>`:`<label>${l}<br><input type=${t} value="${d}" step=any></label>`}
+const dd=s=>new Date(s+'T00:00:00'),DAY=864e5;
+const conv=(v,u,f)=>{const b=P(v[0])*f[+v[1]];return u.map((x,i)=>x+': '+fx(b/f[i])).join('\n')};
+
+// ---- HESAP ----
+F('Hesap','Hesap Makinesi',['İşlem (örn 12*(3+4)):t'],v=>{let e=v[0].replace(/,/g,'.').replace(/\^/g,'**');if(!/^[\d+\-*\/().%\s]+$/.test(e))return'Geçersiz işlem!';try{return e+' = '+fx(Function('return '+e)())}catch(x){return'Hata!'}});
+F('Hesap','Yüzde Hesaplama',['Sayı=200','Yüzde=15'],(v,n)=>`%${n[1]} = ${fx(n[0]*n[1]/100)}\nArtı: ${fx(n[0]*(1+n[1]/100))}\nEksi: ${fx(n[0]*(1-n[1]/100))}`);
+F('Hesap','Sayı Tabanı Çevirici',['Sayı (10 tabanı)=255'],(v,n)=>{const k=Math.floor(n[0]);return`İkili: ${k.toString(2)}\nSekizli: ${k.toString(8)}\nOnaltılı: ${k.toString(16).toUpperCase()}`});
+F('Hesap','Roma Rakamı',['Sayı (1-3999)=2026'],(v,n)=>{let k=Math.floor(n[0]),r='';if(k<1||k>3999)return'1-3999 arası girin';[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([a,b])=>{while(k>=a){r+=b;k-=a}});return r});
+F('Hesap','Asal / Faktöriyel',['Sayı=12'],(v,n)=>{let k=Math.floor(n[0]),a=[],m=k;if(k<2)return'2 veya daha büyük girin';for(let i=2;i*i<=m;i++)while(m%i==0){a.push(i);m/=i}if(m>1)a.push(m);let f=1;for(let i=2;i<=Math.min(k,20);i++)f*=i;return`${k}: ${a.length==1&&a[0]==k?'ASAL':'Asal değil'}\nÇarpanlar: ${a.join(' x ')}\nFaktöriyel${k>20?'(20!)':''}: ${f}`});
+F('Hesap','OBEB - OKEK',['A=12','B=18'],(v,n)=>{const g=(a,b)=>b?g(b,a%b):a,x=g(Math.abs(n[0]),Math.abs(n[1]));return`OBEB: ${x}\nOKEK: ${x?Math.abs(n[0]*n[1])/x:0}`});
+
+// ---- TARİH ----
+F('Tarih','Tarih Farkı',['Başlangıç:d','Bitiş:d'],v=>{const d=Math.round((dd(v[1])-dd(v[0]))/DAY);return`${d} gün\n${fx(d/7)} hafta\n${fx(d/30.4375)} ay`});
+F('Tarih','Tarihe Gün Ekle',['Tarih:d','Gün (eksi olabilir)=30'],(v,n)=>{const d=new Date(dd(v[0]).getTime()+n[1]*DAY);return d.toLocaleDateString('tr-TR',{dateStyle:'full'})});
+F('Tarih','Yaş Hesaplama',['Doğum tarihi:d'],v=>{const b=dd(v[0]),t=new Date();let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),g=t.getDate()-b.getDate();if(g<0){m--;g+=30}if(m<0){y--;m+=12}return`${y} yıl ${m} ay ${g} gün\nToplam gün: ${Math.floor((t-b)/DAY)}`});
+F('Tarih','Gün Sayar (Kalan Gün)',['Hedef tarih:d'],v=>{const d=Math.ceil((dd(v[0])-new Date())/DAY);return d>=0?`${d} gün kaldı (${Math.floor(d/7)} hafta ${d%7} gün)`:`${-d} gün geçti`});
+F('Tarih','Dünya Saati',[],()=>['Europe/Istanbul','Europe/London','America/New_York','America/Los_Angeles','Asia/Dubai','Asia/Tokyo','Australia/Sydney'].map(z=>z.split('/')[1].padEnd(12)+new Date().toLocaleString('tr-TR',{timeZone:z})).join('\n'));
+F('Tarih','Haftanın Günü',['Tarih:d'],v=>dd(v[0]).toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+
+// ---- ÇEVİRİ ----
+const U1=['metre','cm','mm','km','inç','fit','yard','mil'],F1=[1,.01,.001,1000,.0254,.3048,.9144,1609.344];
+F('Çevirici','Metre / Uzunluk Çevirici',['Değer=1','Birim|'+U1],v=>conv(v,U1,F1));
+const U2=['kg','gram','ton','libre','ons'],F2=[1,.001,1000,.45359237,.0283495];
+F('Çevirici','Ağırlık Çevirici',['Değer=1','Birim|'+U2],v=>conv(v,U2,F2));
+F('Çevirici','Sıcaklık Çevirici',['Değer=25','Birim|Celsius,Fahrenheit,Kelvin'],(v,n)=>{const c=[n[0],(n[0]-32)/1.8,n[0]-273.15][v[1]];return`Celsius: ${fx(c)}\nFahrenheit: ${fx(c*1.8+32)}\nKelvin: ${fx(c+273.15)}`});
+F('Çevirici','Alan Hesabı',['Şekil|Dikdörtgen,Daire,Üçgen','A (en / yarıçap / taban)=5','B (boy / - / yükseklik)=4'],(v,n)=>{const a=[n[1]*n[2],Math.PI*n[1]**2,n[1]*n[2]/2][v[0]];return`Alan: ${fx(a)} birim²`});
+F('Çevirici','Hacim Hesabı',['Şekil|Kutu,Silindir,Küre','A (en / yarıçap)=2','B (boy / yükseklik)=3','C (yükseklik)=4'],(v,n)=>{const a=[n[1]*n[2]*n[3],Math.PI*n[1]**2*n[2],4/3*Math.PI*n[1]**3][v[0]];return`Hacim: ${fx(a)} birim³\n(m ise ${fx(a*1000)} litre)`});
+F('Çevirici','Yakıt Hesabı',['Yol (km)=100','Tüketim (L/100km)=7','Fiyat (TL/L)=45'],(v,n)=>{const l=n[0]*n[1]/100;return`${fx(l)} litre\n${fx(l*n[2])} TL`});
+F('Çevirici','Hız - Yol - Süre',['Yol (km)=120','Hız (km/s)=80'],(v,n)=>{if(!n[1])return'Hız 0 olamaz';const h=n[0]/n[1];return`${Math.floor(h)} saat ${Math.round(h%1*60)} dakika`});
+F('Çevirici','Vücut Kitle İndeksi',['Kilo (kg)=75','Boy (cm)=175'],(v,n)=>{if(!n[1])return'Boy 0 olamaz';const b=n[0]/(n[1]/100)**2;return`BKİ: ${fx(b)}\n`+(b<18.5?'Zayıf':b<25?'Normal':b<30?'Fazla kilolu':'Obez')});
+
+// ---- ELEKTRİK / İNŞAAT ----
+F('Elektrik','Ohm Kanunu (bilinmeyen=0)',['Volt (V)=0','Amper (I)=2','Ohm (R)=110'],(v,n)=>n[0]==0?`V = ${fx(n[1]*n[2])} volt`:n[1]==0?`I = ${fx(n[0]/n[2])} amper`:`R = ${fx(n[0]/n[1])} ohm`);
+F('Elektrik','Tek Faz Güç',['Gerilim (V)=220','Akım (A)=10','cosφ=0.9'],(v,n)=>`${fx(n[0]*n[1]*n[2])} W (${fx(n[0]*n[1]*n[2]/1000)} kW)`);
+F('Elektrik','Üç Faz Güç',['Gerilim (V)=380','Akım (A)=10','cosφ=0.85'],(v,n)=>`${fx(1.732*n[0]*n[1]*n[2]/1000)} kW\n${fx(1.732*n[0]*n[1]/1000)} kVA`);
+F('Elektrik','kW → Amper',['Güç (kW)=5','Sistem|220 V tek faz,380 V üç faz','cosφ=0.9'],(v,n)=>`${fx(n[0]*1000/(v[1]==0?220*n[2]:1.732*380*n[2]))} A`);
+F('Elektrik','Kablo Kesiti',['Uzunluk (m)=30','Akım (A)=16','Sistem|220 V tek faz,380 V üç faz','Gerilim düşümü (%)=3','Malzeme|Bakır,Alüminyum'],(v,n)=>{const U=v[2]==0?220:380,k=v[2]==0?2:1.732,g=v[4]==0?56:35,s=k*n[0]*n[1]/(g*U*n[3]/100),st=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].find(x=>x>=s)||'>240';return`Hesaplanan: ${fx(s)} mm²\nStandart: ${st} mm²\n(Yaklaşıktır, akım taşıma kapasitesini ayrıca kontrol edin)`});
+F('Elektrik','Seri / Paralel Direnç',['Dirençler (virgülle):t'],v=>{const r=v[0].split(',').map(P).filter(x=>x>0);if(!r.length)return'Geçerli değer girin';return`Seri: ${fx(r.reduce((a,b)=>a+b,0))} Ω\nParalel: ${fx(1/r.reduce((a,b)=>a+1/b,0))} Ω`});
+F('Elektrik','Elektrik Faturası',['Cihaz gücü (W)=1000','Günlük saat=5','kWh fiyatı (TL)=3'],(v,n)=>{const k=n[0]*n[1]*30/1000;return`Aylık: ${fx(k)} kWh\n${fx(k*n[2])} TL`});
+F('İnşaat','Boya Hesabı',['Duvar eni (m)=4','Yükseklik (m)=2.5','Kat sayısı=2','Verim (m²/L)=10'],(v,n)=>`Alan: ${fx(n[0]*n[1])} m²\nBoya: ${fx(n[0]*n[1]*n[2]/n[3])} litre`);
+F('İnşaat','Fayans Hesabı',['Alan (m²)=12','Fayans eni (cm)=30','Fayans boyu (cm)=60','Fire (%)=10'],(v,n)=>{const a=n[1]*n[2]/1e4;if(!a)return'Geçerli ölçü girin';const ad=Math.ceil(n[0]/a*(1+n[3]/100));return`${ad} adet\n${fx(ad*a)} m²`});
+
+// ---- PARA ----
+F('Para','KDV Hesaplama',['Tutar=100','KDV (%)=20','Tutar|KDV hariç,KDV dahil'],(v,n)=>{const h=v[2]==0?n[0]:n[0]/(1+n[1]/100);return`Hariç: ${fx(h)}\nKDV: ${fx(h*n[1]/100)}\nDahil: ${fx(h*(1+n[1]/100))}`});
+F('Para','İndirim Hesaplama',['Fiyat=1000','İndirim (%)=25'],(v,n)=>`Yeni fiyat: ${fx(n[0]*(1-n[1]/100))}\nKazanç: ${fx(n[0]*n[1]/100)}`);
+F('Para','Hesap Bölüşme / Bahşiş',['Hesap=500','Bahşiş (%)=10','Kişi=4'],(v,n)=>{if(!n[2])return'Kişi sayısı en az 1 olmalı';const t=n[0]*(1+n[1]/100);return`Toplam: ${fx(t)}\nKişi başı: ${fx(t/n[2])}`});
+F('Para','Faiz Hesaplama',['Anapara=10000','Yıllık faiz (%)=30','Ay=12'],(v,n)=>`Basit: ${fx(n[0]*(1+n[1]/100*n[2]/12))}\nBileşik: ${fx(n[0]*(1+n[1]/1200)**n[2])}`);
+F('Para','Kredi Taksiti',['Kredi=100000','Aylık faiz (%)=3','Vade (ay)=12'],(v,n)=>{const r=n[1]/100,t=r?n[0]*r/(1-(1+r)**-n[2]):n[0]/n[2];return`Taksit: ${fx(t)}\nToplam: ${fx(t*n[2])}`});
+
+// ---- METİN ----
+F('Metin','Şifre Üretici',['Uzunluk=12','Tür|Harf+rakam,Harf+rakam+sembol'],(v,n)=>{const c='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+(v[1]==1?'!@#$%&*?':''),a=crypto.getRandomValues(new Uint32Array(Math.max(1,Math.min(128,n[0]||12))));return[...a].map(x=>c[x%c.length]).join('')});
+F('Metin','Rastgele Seçici',['Seçenekler (virgülle):t'],v=>{const a=v[0].split(',').map(x=>x.trim()).filter(Boolean);return a.length?'Seçilen: '+a[Math.floor(Math.random()*a.length)]:'Seçenek girin'});
+const M={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+F('Metin','Mors Kodu Çevirici',['Metin:t'],v=>v[0].toLowerCase().replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').split('').map(c=>c==' '?'/':M[c]||'').join(' '));
+F('Metin','Harf Çevirici',['Metin:t','İşlem|BÜYÜK,küçük,İlk Harfler Büyük,Ters Çevir'],v=>{const s=v[0];return[s.toLocaleUpperCase('tr'),s.toLocaleLowerCase('tr'),s.toLocaleLowerCase('tr').replace(/(^|\s)\S/g,x=>x.toLocaleUpperCase('tr')),[...s].reverse().join('')][v[1]]});
+U('Metin','Kelime / Karakter Sayacı',b=>{b.innerHTML='<textarea rows=6 style="width:100%"></textarea><div class=out></div>';const t=b.querySelector('textarea'),o=b.querySelector('.out');t.oninput=()=>{const s=t.value;o.textContent=`Karakter: ${s.length}\nKelime: ${s.trim()?s.trim().split(/\s+/).length:0}\nSatır: ${s?s.split('\n').length:0}`};t.oninput()});
+U('Metin','Not Defteri',b=>{b.innerHTML='<textarea rows=10 style="width:100%"></textarea><div>Otomatik kaydedilir.</div>';const t=b.querySelector('textarea');try{t.value=localStorage.rt_not||''}catch(e){}t.oninput=()=>{try{localStorage.rt_not=t.value}catch(e){}}});
+
+// ---- ZAMAN ----
+const clk=(b,fn)=>{const i=setInterval(fn,100);CL.push(()=>clearInterval(i))};
+U('Zaman','Dijital Saat',b=>{b.innerHTML='<div class=big></div><div style="text-align:center"></div>';const a=b.firstChild,c=b.lastChild;const tick=()=>{const d=new Date();a.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(pad).join(':');c.textContent=d.toLocaleDateString('tr-TR',{dateStyle:'full'})};tick();clk(b,tick)});
+U('Zaman','Kronometre',b=>{b.innerHTML='<div class=big>0.00</div><button>Başlat/Durdur</button><button>Tur</button><button>Sıfırla</button><div class=out></div>';let r=0,s=0,e=0;const [d,B1,B2,B3,o]=[...b.children];const g=()=>(e+(r?Date.now()-s:0))/1e3;clk(b,()=>d.textContent=g().toFixed(2));B1.onclick=()=>{r?(e+=Date.now()-s,r=0):(s=Date.now(),r=1)};B2.onclick=()=>o.textContent+=g().toFixed(2)+'\n';B3.onclick=()=>{r=0;e=0;o.textContent=''}});
+U('Zaman','Geri Sayım',b=>{b.innerHTML='<label>Dakika <input type=number value=1 step=any></label><button>Başlat</button><div class=big>0:00</div>';const [l,B,d]=[...b.children];let end=0;B.onclick=()=>{const mins=P(l.querySelector('input').value)||0;end=mins>0?Date.now()+mins*6e4:0};clk(b,()=>{if(!end)return;const k=Math.max(0,Math.ceil((end-Date.now())/1e3));d.textContent=Math.floor(k/60)+':'+pad(k%60);if(!k){end=0;beep(880,1);navigator.vibrate&&navigator.vibrate(800)}})});
+let AC;const beep=(f,s)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator();o.frequency.value=f;o.connect(AC.destination);o.start();o.stop(AC.currentTime+s);return o}catch(e){}};
+U('Zaman','Metronom',b=>{b.innerHTML='<label>BPM <input type=number value=100></label><button>Başlat</button><button>Durdur</button>';const [l,B,S]=[...b.children];let i;B.onclick=()=>{const bpm=Math.max(20,P(l.querySelector('input').value)||100);clearInterval(i);i=setInterval(()=>beep(1000,.05),6e4/bpm)};S.onclick=()=>clearInterval(i);CL.push(()=>clearInterval(i))});
+U('Zaman','Ton Üreteci',b=>{b.innerHTML='<label>Frekans (Hz) <input type=number value=440></label><button>Çal</button><button>Dur</button>';const [l,B,S]=[...b.children];let o;S.onclick=()=>{try{o&&o.stop()}catch(e){}o=0};B.onclick=()=>{S.onclick();o=beep(P(l.querySelector('input').value)||440,600)};CL.push(S.onclick)});
+
+// ---- SENSÖR ----
+const perm=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}};
+U('Sensör','Su Terazisi',b=>{b.innerHTML='<button>Sensörü Başlat</button><div class=lv><i style="left:50%;top:50%"></i></div><div class=out>Başlatın ve cihazı düz yüzeye koyun.</div>';const [B,L,o]=[...b.children],i=L.firstChild;const h=e=>{const x=Math.max(-30,Math.min(30,e.gamma||0)),y=Math.max(-30,Math.min(30,e.beta||0));i.style.left=50+x/30*45+'%';i.style.top=50+y/30*45+'%';o.textContent=`Yan: ${fx(e.gamma||0)}°  Ön-arka: ${fx(e.beta||0)}°\n`+(Math.abs(x)<1&&Math.abs(y)<1?'DÜZ ✔':'')};B.onclick=async()=>{await perm();addEventListener('deviceorientation',h)};CL.push(()=>removeEventListener('deviceorientation',h))});
+U('Sensör','Pusula',b=>{b.innerHTML='<button>Sensörü Başlat</button><div class=big>---</div><div class=out>Kuzey 0°. Telefonu düz tutun.</div>';const [B,d]=[...b.children];const h=e=>{const a=e.webkitCompassHeading!=null?e.webkitCompassHeading:(360-(e.alpha||0));const n=['K','KD','D','GD','G','GB','B','KB'][Math.round(a/45)%8];d.textContent=Math.round(a)+'° '+n};B.onclick=async()=>{await perm();addEventListener('deviceorientationabsolute',h);addEventListener('deviceorientation',h)};CL.push(()=>{removeEventListener('deviceorientationabsolute',h);removeEventListener('deviceorientation',h)})});
+let ST,TO=0;
+U('Sensör','Fener Aç / Kapat',b=>{b.innerHTML='<button style="font-size:20px">💡 AÇ / KAPAT</button><div class=out>Arka flaş desteklenirse yanar; desteklenmezse ekran beyaz ışık olur.</div>';const o=b.lastChild,ov=$('#ov');const off=()=>{TO=0;ov.style.display='none';ST&&ST.getTracks().forEach(t=>t.stop());ST=0};b.firstChild.onclick=async()=>{if(TO)return off();TO=1;try{ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});await ST.getVideoTracks()[0].applyConstraints({advanced:[{torch:true}]});o.textContent='Flaş AÇIK'}catch(e){ST&&ST.getTracks().forEach(t=>t.stop());ST=0;ov.style.background='#fff';ov.style.display='flex';ov.textContent='(kapatmak için dokun)';ov.onclick=off;o.textContent='Ekran ışığı AÇIK'}};CL.push(off)});
+U('Sensör','Titreşim Testi',b=>{b.innerHTML='<button>Titret (1 sn)</button><div class=out></div>';b.firstChild.onclick=()=>{b.lastChild.textContent=navigator.vibrate?(navigator.vibrate(1000),'Titreşim gönderildi'):'Bu cihaz titreşimi desteklemiyor'}});
+U('Sensör','Ekran Renk Testi',b=>{b.innerHTML='<button>Başlat</button><div class=out>Ölü piksel testi: ekrana dokundukça renk değişir, son renkte kapanır.</div>';const ov=$('#ov'),c=['#f00','#0f0','#00f','#fff','#000'];b.firstChild.onclick=()=>{let k=0;ov.style.background=c[0];ov.style.display='flex';ov.textContent='';ov.onclick=()=>{k++;if(k>=c.length){ov.style.display='none';ov.onclick=()=>ov.style.display='none'}else ov.style.background=c[k]}}});
+U('Sensör','Cihaz Bilgisi',b=>{b.innerHTML='<div class=out></div>';const o=b.firstChild;const w=()=>o.textContent=`Ekran: ${screen.width}x${screen.height}\nPencere: ${innerWidth}x${innerHeight}\nPiksel oranı: ${devicePixelRatio}\nDil: ${navigator.language}\nÇevrimiçi: ${navigator.onLine?'evet':'hayır'}\nİşlemci çekirdeği: ${navigator.hardwareConcurrency||'?'}\nTarayıcı: ${navigator.userAgent.slice(0,70)}`;w();navigator.getBattery&&navigator.getBattery().then(x=>{w();o.textContent+=`\nPil: %${Math.round(x.level*100)}${x.charging?' (şarjda)':''}`})});
+U('Sensör','Cetvel',b=>{b.innerHTML='<label>1 cm = <input type=number value=37.8 step=any> piksel (cetvelle ayarlayın)</label><div style="overflow-x:auto;border:2px inset #fff;background:#fe8"><div style="position:relative;height:50px"></div></div>';const i=b.querySelector('input'),r=b.querySelector('div div');const d=()=>{const c=P(i.value)||37.8;r.style.width=c*30+'px';r.style.background=`repeating-linear-gradient(90deg,#000 0 1px,transparent 1px ${c/10}px) 0 0/100% 12px no-repeat,repeating-linear-gradient(90deg,#000 0 2px,transparent 2px ${c}px) 0 0/100% 24px no-repeat`;r.innerHTML=Array.from({length:30},(_,k)=>`<span style="position:absolute;left:${k*c+3}px;top:26px;font-size:11px">${k}</span>`).join('')};i.oninput=d;d()});
+
+// ---- OYUN ----
+U('Oyun','Yazı Tura',b=>{b.innerHTML='<button style="font-size:18px">Para At</button><div class=big></div>';b.firstChild.onclick=()=>b.lastChild.textContent=Math.random()<.5?'YAZI':'TURA'});
+U('Oyun','Zar At',b=>{b.innerHTML='<label>Zar sayısı <select><option>1<option>2<option>3<option>4</select></label><button style="font-size:18px">At</button><div class=big></div>';const s=b.querySelector('select');b.querySelector('button').onclick=()=>{const a=Array.from({length:+s.value},()=>1+Math.floor(Math.random()*6));b.lastChild.textContent=a.map(x=>'⚀⚁⚂⚃⚄⚅'[x-1]).join(' ')+' = '+a.reduce((x,y)=>x+y)}});
+U('Oyun','Sayaç / Zikirmatik',b=>{let c=+(localStorage.rt_c||0);b.innerHTML='<div class=big></div><button style="width:100%;height:90px;font-size:30px">+1</button><button>Sıfırla</button>';const d=b.firstChild,v=()=>{d.textContent=c;try{localStorage.rt_c=c}catch(e){}};b.children[1].onclick=()=>{c++;v();navigator.vibrate&&navigator.vibrate(20)};b.children[2].onclick=()=>{c=0;v()};v()});
+
+// ---- APK / YML OLUŞTURUCU (ENTEGRE) ----
+
+function copyText(text, btn){
+  const done=()=>{if(btn){const o=btn.textContent;btn.textContent='Kopyalandı!';setTimeout(()=>btn.textContent=o,1500)}};
+  const fallback=()=>{
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);
+    done();
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function analyzeHtml(code){
+  const mTitle = code.match(/<title[^>]*>([^<]+)<\/title>/i);
+  const rawName = (mTitle ? mTitle[1].trim() : 'Uygulama').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ\s-]/g,'').trim() || 'Uygulama';
+  const ascii = rawName.toLowerCase()
+    .replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u')
+    .replace(/[^a-z0-9]/g,'');
+  const pkg = 'com.app.' + (ascii || 'uygulama').slice(0,24);
+  const pkgs = ['@capacitor/core@6','@capacitor/cli@6','@capacitor/android@6'];
+  const perms = [];
+  const reasons = [];
+
+  if(/LocalNotifications|Notification\s*\(|alarm/i.test(code)){
+    pkgs.push('@capacitor/local-notifications@6');
+    ['POST_NOTIFICATIONS','SCHEDULE_EXACT_ALARM','USE_EXACT_ALARM','RECEIVE_BOOT_COMPLETED','WAKE_LOCK'].forEach(p=>{if(!perms.includes(p))perms.push(p)});
+    reasons.push('Bildirim / Alarm algılandı');
+  }
+  if(/getUserMedia|torch|Camera/i.test(code)){
+    ['CAMERA','FLASHLIGHT'].forEach(p=>{if(!perms.includes(p))perms.push(p)});
+    reasons.push('Kamera / Fener algılandı');
+  }
+  if(/vibrate|Haptics/i.test(code)){
+    if(!perms.includes('VIBRATE'))perms.push('VIBRATE');
+    reasons.push('Titreşim algılandı');
+  }
+  if(/geolocation/i.test(code)){
+    pkgs.push('@capacitor/geolocation@6');
+    if(!perms.includes('ACCESS_FINE_LOCATION'))perms.push('ACCESS_FINE_LOCATION');
+    reasons.push('Konum algılandı');
+  }
+  if(/fetch\s*\(|XMLHttpRequest|https?:\/\//i.test(code)){
+    if(!perms.includes('INTERNET'))perms.push('INTERNET');
+    reasons.push('İnternet / API algılandı');
+  }
+  if(/AudioContext|setInterval|kronometre|geri sayım|metronom/i.test(code)){
+    if(!perms.includes('WAKE_LOCK'))perms.push('WAKE_LOCK');
+    reasons.push('Ses / Zamanlayıcı (WAKE_LOCK) algılandı');
+  }
+
+  const permsPy = perms.length ? perms.map(p=>`'${p}'`).join(', ') : '';
+  const yml = `name: APK Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Capacitor projesini olustur
+        run: |
+          npm init -y
+          npm i ${pkgs.join(' ')}
+          mkdir -p www
+          cp index.html www/index.html
+          npx cap init "${rawName.replace(/"/g,'')}" ${pkg} --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Uygulama logosunu (ikon) ekle
+        run: |
+          if [ -f icon.png ]; then
+            echo "icon.png bulundu, Android ikonlarına kopyalanıyor..."
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p android/app/src/main/res/$d
+              cp icon.png android/app/src/main/res/$d/ic_launcher.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_round.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_foreground.png
+            done
+          fi
+
+      - name: Izinleri ekle
+        run: |
+          python3 - <<'EOF'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          for i in [${permsPy}]:
+              if i not in s:
+                  s = s.replace('</manifest>',
+                      '    <uses-permission android:name="android.permission.%s" />\\n</manifest>' % i)
+          open(p, 'w').write(s)
+          EOF
+
+      - name: APK derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Surume yukle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: surum-\${{ github.run_number }}
+          name: Surum \${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+`;
+  return {rawName, pkg, pkgs, perms, reasons, yml};
+}
+
+const ALL_PERMS=['CAMERA','FLASHLIGHT','VIBRATE','WAKE_LOCK','INTERNET','POST_NOTIFICATIONS','SCHEDULE_EXACT_ALARM','USE_EXACT_ALARM','RECEIVE_BOOT_COMPLETED','ACCESS_FINE_LOCATION','READ_EXTERNAL_STORAGE'];
+function buildYmlText(rawName,pkg,pkgs,perms){
+  const permsPy=perms.length?perms.map(p=>`'${p}'`).join(', '):'';
+  return `name: APK Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Capacitor projesini olustur
+        run: |
+          npm init -y
+          npm i ${pkgs.join(' ')}
+          mkdir -p www
+          cp index.html www/index.html
+          npx cap init "${rawName.replace(/"/g,'')}" ${pkg} --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Uygulama logosunu (ikon) ekle
+        run: |
+          if [ -f icon.png ]; then
+            echo "icon.png bulundu, Android ikonlarına kopyalanıyor..."
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p android/app/src/main/res/$d
+              cp icon.png android/app/src/main/res/$d/ic_launcher.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_round.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_foreground.png
+            done
+          fi
+
+      - name: Izinleri ekle
+        run: |
+          python3 - <<'EOF'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          for i in [${permsPy}]:
+              if i not in s:
+                  s = s.replace('</manifest>',
+                      '    <uses-permission android:name="android.permission.%s" />\\n</manifest>' % i)
+          open(p, 'w').write(s)
+          EOF
+
+      - name: APK derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Surume yukle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: surum-\${{ github.run_number }}
+          name: Surum \${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+`;
+}
+
+U('APK / YML','Otomatik APK YML Oluşturucu',b=>{
+  b.innerHTML=`<div class="yml-mod">
+    <div class="ym-head">
+      <div class="ym-title">⚙ Otomatik APK Derle (build.yml) Oluşturucu</div>
+      <button class="ym-btn sec" id="btnSelf">Bu Uygulamayı Tara</button>
+    </div>
+    <div class="ym-drop" id="ymDrop">
+      <input type="file" id="fHtml" accept=".html,.htm,.txt">
+      <b>📁 HTML dosyasını sürükleyip bırak</b> veya tıklayıp seç<br>
+      <span class="ym-note">İçerik tamamen cihazında analiz edilir (çevrimdışı)</span>
+    </div>
+    <textarea class="ym-src" id="srcHtml" rows="3" placeholder="Veya index.html kodunu buraya yapıştır..."></textarea>
+    <button class="ym-btn" id="btnGen">Analiz Et ve YML Oluştur</button>
+    <div class="ym-cards" style="margin-top:10px">
+      <div class="ym-card"><small>Uygulama Adı</small><input id="ymName" style="width:100%;background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:3px;font-size:12px"></div>
+      <div class="ym-card"><small>Paket Adı</small><input id="ymPkg" style="width:100%;background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:3px;font-size:12px"></div>
+      <div class="ym-card"><small>Aktif İzin</small><b id="ymCnt">0</b></div>
+    </div>
+    <div class="ym-note">Android İzinleri (tıklayıp aç / kapat):</div>
+    <div class="ym-perms" id="ymPerms"></div>
+    <div class="ym-note" id="ymReason"></div>
+    <div class="ym-codewrap">
+      <div class="ym-codebar">
+        <span>.github/workflows/<b>build.yml</b></span>
+        <div>
+          <button class="ym-btn sec" id="btnCopy">Kopyala</button>
+          <button class="ym-btn ok" id="btnDl">build.yml İndir</button>
+        </div>
+      </div>
+      <textarea id="ymlOut" class="ym-out" readonly></textarea>
+    </div>
+  </div>`;
+
+  let st={rawName:'Uygulama',pkg:'com.app.uygulama',pkgs:['@capacitor/core@6','@capacitor/cli@6','@capacitor/android@6'],perms:[]};
+  const renderOut=()=>{
+    b.querySelector('#ymName').value=st.rawName;
+    b.querySelector('#ymPkg').value=st.pkg;
+    b.querySelector('#ymCnt').textContent=st.perms.length+' izin';
+    b.querySelector('#ymPerms').innerHTML=ALL_PERMS.map(p=>`<span class="ym-pill ${st.perms.includes(p)?'on':''}" data-p="${p}">${st.perms.includes(p)?'✓ ':'+ '}${p}</span>`).join('');
+    b.querySelectorAll('.ym-pill').forEach(el=>el.onclick=()=>{
+      const p=el.dataset.p;
+      if(st.perms.includes(p))st.perms=st.perms.filter(x=>x!==p);else st.perms.push(p);
+      renderOut();
+    });
+    b.querySelector('#ymlOut').value=buildYmlText(st.rawName,st.pkg,st.pkgs,st.perms);
+  };
+  const run=(code)=>{
+    const res=analyzeHtml(code);
+    st={rawName:res.rawName,pkg:res.pkg,pkgs:res.pkgs,perms:[...res.perms]};
+    b.querySelector('#ymReason').textContent='Tespit: '+(res.reasons.join(' • ')||'Standart web uygulaması');
+    renderOut();
+  };
+
+  const drop=b.querySelector('#ymDrop'),fi=b.querySelector('#fHtml');
+  drop.onclick=()=>fi.click();
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
+  drop.ondragleave=()=>drop.classList.remove('drag');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>{b.querySelector('#srcHtml').value=r.result;run(r.result)};r.readAsText(f)}};
+  fi.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{b.querySelector('#srcHtml').value=r.result;run(r.result)};r.readAsText(f)};
+  b.querySelector('#btnSelf').onclick=()=>run(document.documentElement.outerHTML);
+  b.querySelector('#btnGen').onclick=()=>run(b.querySelector('#srcHtml').value||document.documentElement.outerHTML);
+  b.querySelector('#btnCopy').onclick=()=>copyText(b.querySelector('#ymlOut').value, b.querySelector('#btnCopy'));
+  b.querySelector('#btnDl').onclick=()=>{const blob=new Blob([b.querySelector('#ymlOut').value],{type:'text/yaml'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='build.yml';a.click()};
+  b.querySelector('#ymName').oninput=e=>{st.rawName=e.target.value;b.querySelector('#ymlOut').value=buildYmlText(st.rawName,st.pkg,st.pkgs,st.perms)};
+  b.querySelector('#ymPkg').oninput=e=>{st.pkg=e.target.value;b.querySelector('#ymlOut').value=buildYmlText(st.rawName,st.pkg,st.pkgs,st.perms)};
+  run(document.documentElement.outerHTML);
+});
+
+
+// ---- EK 45 ARAÇ (TOPLAM 101 ARAÇ) ----
+// HESAP (ek 7)
+F('Hesap','Oran / Orantı (Doğru)',['A=4','B=10','C=6'],(v,n)=>n[0]?`X = ${fx(n[1]*n[2]/n[0])}`:'A 0 olamaz');
+F('Hesap','Ters Orantı',['A=4','B=10','C=5'],(v,n)=>n[2]?`X = ${fx(n[0]*n[1]/n[2])}`:'C 0 olamaz');
+F('Hesap','Üslü / Köklü Hesap',['Taban=9','Üs=0.5'],(v,n)=>`Sonuç: ${fx(Math.pow(n[0],n[1]))}\nKarekök(${n[0]}): ${n[0]>=0?fx(Math.sqrt(n[0])):'Tanımsız'}\nKüpkök(${n[0]}): ${fx(Math.cbrt(n[0]))}`);
+F('Hesap','Logaritma',['Sayı=100','Taban=10'],(v,n)=>n[0]>0&&n[1]>0&&n[1]!=1?`log_${n[1]}(${n[0]}) = ${fx(Math.log(n[0])/Math.log(n[1]))}\nln(${n[0]}) = ${fx(Math.log(n[0]))}`:'Geçerli pozitif sayı girin');
+F('Hesap','2. Derece Denklem',['a=1','b=-5','c=6'],(v,n)=>{if(!n[0])return'a 0 olamaz';const d=n[1]*n[1]-4*n[0]*n[2];if(d<0)return`Δ = ${fx(d)} (Reel kök yok)`;const x1=(-n[1]+Math.sqrt(d))/(2*n[0]),x2=(-n[1]-Math.sqrt(d))/(2*n[0]);return`Δ = ${fx(d)}\nx₁ = ${fx(x1)}\nx₂ = ${fx(x2)}`});
+F('Hesap','İstatistik (Ort / Medyan)',['Sayılar (virgülle):t'],v=>{const a=v[0].split(',').map(P).filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return'Sayı girin';const s=a.reduce((x,y)=>x+y,0),m=s/a.length,mid=Math.floor(a.length/2),med=a.length%2?a[mid]:(a[mid-1]+a[mid])/2,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length);return`Adet: ${a.length}\nToplam: ${fx(s)}\nOrtalama: ${fx(m)}\nMedyan: ${fx(med)}\nMin: ${a[0]} | Max: ${a[a.length-1]}\nStd Sapma: ${fx(sd)}`});
+F('Hesap','Trigonometri (Derece)',['Açı (derece)=30'],(v,n)=>{const r=n[0]*Math.PI/180;return`sin: ${fx(Math.sin(r))}\ncos: ${fx(Math.cos(r))}\ntan: ${fx(Math.tan(r))}\nRadyan: ${fx(r)}`});
+
+// TARİH (ek 4)
+F('Tarih','Unix Timestamp Çevirici',['Değer (boş=şimdi):t'],v=>{const val=v[0].trim();if(!val){const s=Math.floor(Date.now()/1000);return`Şimdi (sn): ${s}\nŞimdi (ms): ${Date.now()}`}const num=P(val);const d=Number.isFinite(num)?new Date(num<1e12?num*1000:num):new Date(val);return isNaN(d)?'Geçersiz tarih/timestamp':`Tarih: ${d.toLocaleString('tr-TR')}\nISO: ${d.toISOString()}\nTimestamp (sn): ${Math.floor(d.getTime()/1000)}`});
+F('Tarih','Hafta Numarası (ISO)',['Tarih:d'],v=>{const d=dd(v[0]);const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));const w=Math.ceil((((t-ys)/DAY)+1)/7);return`Yılın ${w}. haftası`});
+F('Tarih','Artık Yıl Kontrolü',['Yıl=2026'],(v,n)=>{const y=Math.floor(n[0]),l=(y%4==0&&y%100!=0)||y%400==0;return`${y}: ${l?'ARTIK YIL (366 gün)':'Artık yıl değil (365 gün)'}`});
+F('Tarih','Çalışma Günü Sayacı',['Başlangıç:d','Bitiş:d'],v=>{let a=dd(v[0]),b=dd(v[1]);if(a>b)[a,b]=[b,a];let c=0,d=new Date(a);while(d<=b){const w=d.getDay();if(w!=0&&w!=6)c++;d.setDate(d.getDate()+1)}return`İş günü (Hafta içi): ${c} gün`});
+
+// ÇEVİRİCİ (ek 6)
+const UB=['bit','Bayt','KB','MB','GB','TB'],FB=[0.125,1,1024,1024**2,1024**3,1024**4];
+F('Çevirici','Veri Boyutu Çevirici',['Değer=1','Birim|'+UB],v=>conv(v,UB,FB));
+const UBAR=['bar','psi','kPa','MPa','atm','mmHg'],FBAR=[1,14.5038,100,0.1,0.986923,750.062];
+F('Çevirici','Basınç Çevirici',['Değer=1','Birim|'+UBAR],v=>conv(v,UBAR,FBAR));
+const UV=['m/s','km/s','mil/s (mph)','knot','ft/s'],FV=[1,1/3.6,0.44704,0.514444,0.3048];
+F('Çevirici','Hız Birimi Çevirici',['Değer=100','Birim|'+UV],v=>conv(v,UV,FV));
+const UAL=['m²','cm²','km²','Dönüm (dekar)','Hektar','ft²'],FAL=[1,1e-4,1e6,1000,10000,0.092903];
+F('Çevirici','Alan Birimi Çevirici',['Değer=1','Birim|'+UAL],v=>conv(v,UAL,FAL));
+const UHAC=['Litre','mL','m³','Galon (US)','Varil (oil)'],FHAC=[1,0.001,1000,3.78541,158.987];
+F('Çevirici','Hacim Birimi Çevirici',['Değer=1','Birim|'+UHAC],v=>conv(v,UHAC,FHAC));
+const UGU=['Watt','kW','MW','HP (Beygir)','BTU/s'],FGU=[1,1000,1e6,745.7,0.293071];
+F('Çevirici','Güç Birimi Çevirici',['Değer=1','Birim|'+UGU],v=>conv(v,UGU,FGU));
+
+// ELEKTRİK (ek 8)
+F('Elektrik','Gerilim Bölücü',['Vin (V)=12','R1 (Ω)=1000','R2 (Ω)=2000'],(v,n)=>n[1]+n[2]?`Vout = ${fx(n[0]*n[2]/(n[1]+n[2]))} V\nAkım = ${fx(n[0]*1000/(n[1]+n[2]))} mA`:'Direnç toplamı 0 olamaz');
+F('Elektrik','LED Direnç Hesabı',['Kaynak (V)=12','LED (V)=2.2','Akım (mA)=20'],(v,n)=>{if(!n[2])return'Akım 0 olamaz';const r=(n[0]-n[1])/(n[2]/1000),p=(n[0]-n[1])*(n[2]/1000);return`Direnç: ${fx(r)} Ω\nGüç: ${fx(p*1000)} mW (${fx(p)} W)`});
+F('Elektrik','Pil / Akü Süresi',['Kapasite (Ah)=10','Yük (A)=2','Verim (%)=85'],(v,n)=>n[1]?`Tahmini süre: ${fx(n[0]/n[1]*(n[2]/100))} saat`:'Yük 0 olamaz');
+F('Elektrik','kVA ↔ kW ↔ kVAR',['Değer=10','cosφ=0.85','Tür|kVA gir,kW gir'],(v,n)=>{const c=Math.max(0.01,Math.min(1,n[1])),s=Math.sqrt(1-c*c);const kva=v[2]==0?n[0]:n[0]/c;return`kVA: ${fx(kva)}\nkW: ${fx(kva*c)}\nkVAR: ${fx(kva*s)}`});
+F('Elektrik','Motor Devri (RPM)',['Frekans (Hz)=50','Kutup Sayısı=4','Kayma (%)=3'],(v,n)=>{if(!n[1])return'Kutup 0 olamaz';const ns=120*n[0]/n[1];return`Senkron Hız: ${fx(ns)} RPM\nRotor Hızı: ${fx(ns*(1-n[2]/100))} RPM`});
+F('Elektrik','Direnç Renk Kodu (4 Bant)',['1. Bant|Siyah,Kahve,Kırmızı,Turuncu,Sarı,Yeşil,Mavi,Mor,Gri,Beyaz','2. Bant|Siyah,Kahve,Kırmızı,Turuncu,Sarı,Yeşil,Mavi,Mor,Gri,Beyaz','Çarpan|Siyah(1),Kahve(10),Kırmızı(100),Turuncu(1k),Sarı(10k),Yeşil(100k),Mavi(1M)','Tolerans|Altın(±5%),Gümüş(±10%),Kahve(±1%),Kırmızı(±2%)'],v=>{const val=(+v[0]*10+ +v[1])*Math.pow(10,+v[2]);const tol=['±5%','±10%','±1%','±2%'][+v[3]];return val>=1e6?`${fx(val/1e6)} MΩ ${tol}`:val>=1e3?`${fx(val/1e3)} kΩ ${tol}`:`${val} Ω ${tol}`});
+F('Elektrik','Kondansatör Şarj (RC)',['Direnç (Ω)=1000','Kondansatör (µF)=100'],(v,n)=>{const t=n[0]*n[1]*1e-6;return`1τ (63%): ${fx(t)} sn\n5τ (99% Tam Şarj): ${fx(t*5)} sn`});
+F('Elektrik','Yıldız-Üçgen Direnç (Δ→Y)',['R1 (Ω)=30','R2 (Ω)=30','R3 (Ω)=30'],(v,n)=>{const s=n[0]+n[1]+n[2];return s?`Ra = ${fx(n[0]*n[1]/s)} Ω\nRb = ${fx(n[1]*n[2]/s)} Ω\nRc = ${fx(n[2]*n[0]/s)} Ω`:'Toplam 0 olamaz'});
+
+// İNŞAAT (ek 4)
+F('İnşaat','Beton Hacmi (m³)',['En (m)=5','Boy (m)=10','Kalınlık (cm)=15'],(v,n)=>{const m3=n[0]*n[1]*n[2]/100;return`Beton: ${fx(m3)} m³\n(+%5 fire): ${fx(m3*1.05)} m³`});
+F('İnşaat','Tuğla Adedi Hesabı',['Duvar Alanı (m²)=10','Tuğla (m² başı)=25','Fire (%)=5'],(v,n)=>`Tahmini: ${Math.ceil(n[0]*n[1]*(1+n[2]/100))} adet`);
+F('İnşaat','Eğim (%) ve Açı',['Yükseklik (m)=2','Yatay Mesafe (m)=10'],(v,n)=>n[1]?`Eğim: %${fx(n[0]/n[1]*100)}\nAçı: ${fx(Math.atan(n[0]/n[1])*180/Math.PI)}°\nHipotenüs: ${fx(Math.hypot(n[0],n[1]))} m`:'Mesafe 0 olamaz');
+F('İnşaat','Çelik/Demir Ağırlık',['Çap (mm)=12','Uzunluk (m)=12','Adet=1'],(v,n)=>{const kgm=n[0]*n[0]/162;return`1 metre: ${fx(kgm)} kg\nToplam: ${fx(kgm*n[1]*n[2])} kg`});
+
+// PARA (ek 4)
+F('Para','Enflasyon / Alım Gücü',['Tutar=1000','Yıllık Enflasyon (%)=40','Yıl=3'],(v,n)=>`Gelecekte gereken: ${fx(n[0]*(1+n[1]/100)**n[2])} TL\nBugünkü değer karşılığı: ${fx(n[0]/(1+n[1]/100)**n[2])} TL`);
+F('Para','Kar / Zarar Marjı',['Maliyet=100','Satış Fiyatı=150'],(v,n)=>{const k=n[1]-n[0];return`Net Kâr: ${fx(k)} TL\nMaliyete Göre Kâr: %${n[0]?fx(k/n[0]*100):0}\nSatışa Göre Marj: %${n[1]?fx(k/n[1]*100):0}`});
+F('Para','Altın Gram / Has Değeri',['Miktar (gram)=10','Ayar|24 (995),22 (916),18 (750),14 (585)','Gram Fiyatı (TL)=3000'],(v,n)=>{const a=[0.995,0.916,0.750,0.585][+v[1]];return`Has altın: ${fx(n[0]*a)} gr\nTahmini değer: ${fx(n[0]*n[2])} TL`});
+F('Para','Birim Fiyat Karşılaştır',['1. Fiyat=50','1. Miktar=500','2. Fiyat=85','2. Miktar=900'],(v,n)=>{if(!n[1]||!n[3])return'Miktar 0 olamaz';const a=n[0]/n[1],b=n[2]/n[3];return`1. Birim: ${fx(a)}\n2. Birim: ${fx(b)}\nUcuz olan: ${a<b?'1. Ürün':b<a?'2. Ürün':'Eşit'}`});
+
+// METİN (ek 6)
+F('Metin','Base64 Kodla / Çöz',['Metin:t','İşlem|Kodla (Encode),Çöz (Decode)'],v=>{try{return v[1]==0?btoa(unescape(encodeURIComponent(v[0]))):decodeURIComponent(escape(atob(v[0])))}catch(e){return'Geçersiz Base64!'}});
+F('Metin','URL Kodla / Çöz',['Metin:t','İşlem|Kodla,Çöz'],v=>{try{return v[1]==0?encodeURIComponent(v[0]):decodeURIComponent(v[0])}catch(e){return'Hata!'}});
+F('Metin','Slug (URL Başlık) Yapıcı',['Başlık:t'],v=>v[0].toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+F('Metin','Tekrar Eden Satırları Sil',['Satırları alt alta girin:t'],v=>[...new Set(v[0].split(/\r?\n/).map(x=>x.trim()).filter(Boolean))].join('\n'));
+U('Metin','JSON Düzenleyici / Doğrula',b=>{b.innerHTML='<textarea rows=6 style="width:100%" placeholder=\'{"ad":"ali"}\'></textarea><button>Formatla</button><button>Küçült</button><div class=out></div>';const [t,B1,B2,o]=[...b.children];B1.onclick=()=>{try{o.textContent=JSON.stringify(JSON.parse(t.value),null,2)}catch(e){o.textContent='JSON Hatası: '+e.message}};B2.onclick=()=>{try{o.textContent=JSON.stringify(JSON.parse(t.value))}catch(e){o.textContent='JSON Hatası: '+e.message}}});
+F('Metin','Palindrom Kontrolü',['Metin:t'],v=>{const c=v[0].toLowerCase().replace(/[^a-z0-9çğıöşü]/g,'');return c&&c===[...c].reverse().join('')?'EVET, Palindrom!':'Hayır, Palindrom değil.'});
+
+// ZAMAN (ek 2)
+U('Zaman','Pomodoro Zamanlayıcı',b=>{b.innerHTML='<div class=big>25:00</div><button>Çalışma (25 dk)</button><button>Mola (5 dk)</button><button>Durdur</button>';const [d,B1,B2,B3]=b.children;let end=0;B1.onclick=()=>end=Date.now()+25*6e4;B2.onclick=()=>end=Date.now()+5*6e4;B3.onclick=()=>end=0;clk(b,()=>{if(!end)return;const k=Math.max(0,Math.ceil((end-Date.now())/1e3));d.textContent=pad(Math.floor(k/60))+':'+pad(k%60);if(!k){end=0;beep(660,1);navigator.vibrate&&navigator.vibrate(500)}})});
+U('Zaman','Aralıklı Sayaç (Tabata)',b=>{b.innerHTML='<div class=big>Hazır</div><button>Başlat (20/10 sn)</button><button>Durdur</button>';const [d,B1,B2]=b.children;let st=0;B1.onclick=()=>st=Date.now();B2.onclick=()=>{st=0;d.textContent='Durdu'};clk(b,()=>{if(!st)return;const s=Math.floor((Date.now()-st)/1000)%30;d.textContent=s<20?`ÇALIŞ: ${20-s}`:`DİNLEN: ${30-s}`})});
+
+// SENSÖR (ek 2)
+U('Sensör','Ekran Parlak Renk (Gece)',b=>{b.innerHTML='<label>Renk <input type=color value="#ff6600"></label><button>Tam Ekran Yap</button>';const [l,B]=b.children,ov=$('#ov');B.onclick=()=>{ov.style.background=l.querySelector('input').value;ov.style.display='flex';ov.textContent='(kapatmak için dokun)';ov.onclick=()=>ov.style.display='none'}});
+U('Sensör','Dokunma / Ekran Testi',b=>{b.innerHTML='<div style="height:180px;border:2px inset #fff;background:#eef;display:flex;align-items:center;justify-content:center;touch-action:none" id="tp">Buraya dokun / kaydır</div><div class=out>Koordinat bekleniyor...</div>';const tp=b.firstChild,o=b.lastChild;const show=e=>{const p=e.touches?e.touches[0]:e;const r=tp.getBoundingClientRect();o.textContent=`X: ${Math.round(p.clientX-r.left)}  Y: ${Math.round(p.clientY-r.top)}`};tp.ontouchmove=show;tp.ontouchstart=show;tp.onmousemove=e=>e.buttons&&show(e)});
+
+// OYUN (ek 2)
+U('Oyun','Sayı Tahmin (1-100)',b=>{let tgt=1+Math.floor(Math.random()*100),cnt=0;b.innerHTML='<label>Tahmin <input type=number min=1 max=100></label><button>Dene</button><button>Yeni</button><div class=out>1-100 arası sayı tuttum.</div>';const [l,B1,B2,o]=b.children;B1.onclick=()=>{const g=+l.querySelector('input').value;cnt++;o.textContent=g==tgt?`Tebrikler! ${cnt} denemede bildiniz!`:g<tgt?'Daha BÜYÜK ↑':'Daha KÜÇÜK ↓'};B2.onclick=()=>{tgt=1+Math.floor(Math.random()*100);cnt=0;o.textContent='Yeni sayı tutuldu!'}});
+U('Oyun','Reaksiyon Testi',b=>{let st=0,t;b.innerHTML='<button style="width:100%;height:120px;font-size:18px;background:#c33;color:#fff">Başlamak için tıkla</button><div class=out></div>';const [B,o]=b.children;B.onclick=()=>{if(B.dataset.m=='go'){o.textContent=`Tepki süreniz: ${Date.now()-st} ms`;B.dataset.m='';B.style.background='#c33';B.textContent='Tekrar dene'}else if(B.dataset.m=='wait'){clearTimeout(t);B.dataset.m='';B.style.background='#c33';B.textContent='Çok erken! Tekrar'}else{B.dataset.m='wait';B.style.background='#e90';B.textContent='YEŞİL OLUNCA BAS...';t=setTimeout(()=>{st=Date.now();B.dataset.m='go';B.style.background='#2a2';B.textContent='ŞİMDİ BAS!'},1200+Math.random()*2500)}}});
+
+// ---- ARAYÜZ ----
+
+
+
+const ICONS={
+  'Hesap Makinesi':'bc','Yüzde Hesaplama':'%()','Sayı Tabanı Çevirici':'0xF','Roma Rakamı':'IV',
+  'Asal / Faktöriyel':'n!','OBEB - OKEK':'gcd','Oran / Orantı (Doğru)':'a:b','Ters Orantı':'1/x',
+  'Üslü / Köklü Hesap':'x^y','Logaritma':'log','2. Derece Denklem':'f(x)','İstatistik (Ort / Medyan)':'avg',
+  'Trigonometri (Derece)':'sin',
+  'Tarih Farkı':'cal','Tarihe Gün Ekle':'+d','Yaş Hesaplama':'age','Gün Sayar (Kalan Gün)':'eta',
+  'Dünya Saati':'tz','Haftanın Günü':'dow','Unix Timestamp Çevirici':'epc','Hafta Numarası (ISO)':'wk#',
+  'Artık Yıl Kontrolü':'yr%','Çalışma Günü Sayacı':'biz',
+  'Metre / Uzunluk Çevirici':'m->','Ağırlık Çevirici':'kg>','Sıcaklık Çevirici':'°C>','Alan Hesabı':'m^2',
+  'Hacim Hesabı':'m^3','Yakıt Hesabı':'ltr','Hız - Yol - Süre':'v=x','Vücut Kitle İndeksi':'bmi',
+  'Veri Boyutu Çevirici':'du','Basınç Çevirici':'bar','Hız Birimi Çevirici':'m/s','Alan Birimi Çevirici':'ha',
+  'Hacim Birimi Çevirici':'gal','Güç Birimi Çevirici':'HP',
+  'Ohm Kanunu (bilinmeyen=0)':'ohm','Tek Faz Güç':'1Ph','Üç Faz Güç':'3Ph','kW → Amper':'kW>',
+  'Kablo Kesiti':'mm2','Seri / Paralel Direnç':'R//','Elektrik Faturası':'kWh','Gerilim Bölücü':'V/',
+  'LED Direnç Hesabı':'led','Pil / Akü Süresi':'Ah','kVA ↔ kW ↔ kVAR':'cos','Motor Devri (RPM)':'rpm',
+  'Direnç Renk Kodu (4 Bant)':'4bd','Kondansatör Şarj (RC)':'tau','Yıldız-Üçgen Direnç (Δ→Y)':'d>y',
+  'Boya Hesabı':'pnt','Fayans Hesabı':'til','Beton Hacmi (m³)':'c35','Tuğla Adedi Hesabı':'brk',
+  'Eğim (%) ve Açı':'deg','Çelik/Demir Ağırlık':'fe=',
+  'KDV Hesaplama':'tax','İndirim Hesaplama':'-%','Hesap Bölüşme / Bahşiş':'div','Faiz Hesaplama':'apr',
+  'Kredi Taksiti':'emi','Enflasyon / Alım Gücü':'cpi','Kar / Zarar Marjı':'roi','Altın Gram / Has Değeri':'au=',
+  'Birim Fiyat Karşılaştır':'cmp',
+  'Şifre Üretici':'gpg','Rastgele Seçici':'shf','Mors Kodu Çevirici':'.-_','Harf Çevirici':'tr',
+  'Kelime / Karakter Sayacı':'wc','Not Defteri':'vim','Base64 Kodla / Çöz':'b64','URL Kodla / Çöz':'url',
+  'Slug (URL Başlık) Yapıcı':'slg','Tekrar Eden Satırları Sil':'unq','JSON Düzenleyici / Doğrula':'jq',
+  'Palindrom Kontrolü':'rev',
+  'Dijital Saat':'clk','Kronometre':'sw','Geri Sayım':'tmr','Metronom':'bpm','Ton Üreteci':'hz',
+  'Pomodoro Zamanlayıcı':'pom','Aralıklı Sayaç (Tabata)':'tab',
+  'Su Terazisi':'lvl','Pusula':'gps','Fener Aç / Kapat':'led','Titreşim Testi':'vib',
+  'Ekran Renk Testi':'rgb','Cihaz Bilgisi':'una','Cetvel':'px','Ekran Parlak Renk (Gece)':'bg',
+  'Dokunma / Ekran Testi':'xy',
+  'Yazı Tura':'rng','Zar At':'d6','Sayaç / Zikirmatik':'++','Sayı Tahmin (1-100)':'g?',
+  'Reaksiyon Testi':'ms',
+  'Otomatik APK YML Oluşturucu':'>_','Tema & Ayarlar':'cfg'
+};
+const CAT_ICONS={
+  'Hesap':'/math','Tarih':'/date','Çevirici':'/conv','Elektrik':'/elec','İnşaat':'/bldg',
+  'Para':'/cash','Metin':'/text','Zaman':'/time','Sensör':'/dev','Oyun':'/game','APK / YML':'/bin','Ayarlar':'/etc'
+};
+const getIcon=(n,c)=>ICONS[n]||'$_';
+
+
+// ---- AYARLAR: TEMA / BOYUT / YAZI TİPİ / ÖZELLİK GİZLEME ----
+const THEMES={
+  'Win95 Klasik':{bg:'#008080',bg2:'#00a0a0',win:'#c0c0c0',tb1:'#000080',tb2:'#1084d0',tbtxt:'#fff',txt:'#000',btn:'#c0c0c0',out:'#fff',icbg:'#0c0c0c',icfg:'#00ff66'},
+  'Linux Terminal':{bg:'#0a0a0a',bg2:'#141414',win:'#111811',tb1:'#003311',tb2:'#006622',tbtxt:'#66ff99',txt:'#ccffcc',btn:'#1a261a',out:'#050a05',icbg:'#000000',icfg:'#00ff66'},
+  'Nokia 3310':{bg:'#43523d',bg2:'#51614a',win:'#9bbc0f',tb1:'#0f380f',tb2:'#306230',tbtxt:'#9bbc0f',txt:'#0f380f',btn:'#8bac0f',out:'#c7d96c',icbg:'#0f380f',icfg:'#9bbc0f'},
+  'Koyu Gece':{bg:'#0f172a',bg2:'#1e293b',win:'#1e293b',tb1:'#1d4ed8',tb2:'#0ea5e9',tbtxt:'#fff',txt:'#e2e8f0',btn:'#334155',out:'#020617',icbg:'#0f172a',icfg:'#38bdf8'},
+  'Amber CRT':{bg:'#120b00',bg2:'#1f1400',win:'#1a1100',tb1:'#4d2e00',tb2:'#804d00',tbtxt:'#ffcc66',txt:'#ffb000',btn:'#2b1c00',out:'#0d0800',icbg:'#000000',icfg:'#ffb000'},
+  'Nord':{bg:'#2e3440',bg2:'#3b4252',win:'#3b4252',tb1:'#4c566a',tb2:'#5e81ac',tbtxt:'#eceff4',txt:'#e5e9f0',btn:'#434c5e',out:'#242933',icbg:'#2e3440',icfg:'#88c0d0'},
+  'Dracula':{bg:'#282a36',bg2:'#44475a',win:'#282a36',tb1:'#6272a4',tb2:'#bd93f9',tbtxt:'#f8f8f2',txt:'#f8f8f2',btn:'#44475a',out:'#1e1f29',icbg:'#191a21',icfg:'#50fa7b'},
+  'Solarized Koyu':{bg:'#002b36',bg2:'#073642',win:'#073642',tb1:'#268bd2',tb2:'#2aa198',tbtxt:'#fdf6e3',txt:'#eee8d5',btn:'#0a4654',out:'#00212b',icbg:'#001b22',icfg:'#859900'}
+};
+const FONTS=[
+  {n:'Verdana (Varsayılan)',v:'Verdana,Tahoma,sans-serif'},
+  {n:'Tahoma (Klasik)',v:'Tahoma,Geneva,sans-serif'},
+  {n:'Arial (Sade)',v:'Arial,Helvetica,sans-serif'},
+  {n:'Courier New (Daktilo)',v:'"Courier New",Courier,monospace'},
+  {n:'Consolas (Kod)',v:'Consolas,"Courier New",monospace'},
+  {n:'Lucida Console (Terminal)',v:'"Lucida Console",Monaco,monospace'},
+  {n:'Times New Roman (Kitap)',v:'"Times New Roman",Times,serif'},
+  {n:'Georgia (Modern Serif)',v:'Georgia,serif'},
+  {n:'Trebuchet MS',v:'"Trebuchet MS",sans-serif'},
+  {n:'Palatino Linotype',v:'"Palatino Linotype",Palatino,serif'},
+  {n:'Impact (Kalın)',v:'Impact,Charcoal,sans-serif'},
+  {n:'System UI (Android/Modern)',v:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif'}
+];
+
+
+const ICON_STYLES=[
+  {id:'hex_chip',   n:'1. Altıgen Mikroçip (Bacaklı IC)'},
+  {id:'shield',     n:'2. Kalkan Arma (Mühendis Rozeti)'},
+  {id:'radar',      n:'3. Radar / Sonar Halkası'},
+  {id:'nokia_lcd',  n:'4. Nokia 3310 Piksel LCD Çerçeve'},
+  {id:'terminal',   n:'5. Linux Pencere (3 Noktalı Terminal)'},
+  {id:'gear',       n:'6. Dişli Çark (Otomasyon)'},
+  {id:'diamond',    n:'7. Elmas / Baklava Uyarı Levhası'},
+  {id:'circuit',    n:'8. PCB Devre İzi & Lehim Padleri'},
+  {id:'scope',      n:'9. Osiloskop Dalga Ekranı'},
+  {id:'gauge',      n:'10. Analog Gösterge / Kadran'},
+  {id:'battery',    n:'11. Endüstriyel Pil Hücresi'},
+  {id:'blueprint',  n:'12. Mavi Ozalit (Blueprint) Izgara'},
+  {id:'folder',     n:'13. Win95 Sarı Klasör İkonu'},
+  {id:'keycap',     n:'14. Mekanik Klavye Tuşu (3D)'},
+  {id:'stamp',      n:'15. Teknik Damga / Mühür'},
+  {id:'stripes',    n:'16. Şantiye Uyarı Şeritli (Sarı/Siyah)'},
+  {id:'crosshair',  n:'17. Nişangah / Hedef Dürbünü'},
+  {id:'tag',        n:'18. Etiket / Barkod Fişi'},
+  {id:'pixel_art',  n:'19. 8-Bit Retro Atari Kartuşu'},
+  {id:'octo_bolt',  n:'20. Sekizgen Somun / Civata Başı'}
+];
+
+const getLogoHtml=(n,c,i)=>{
+  const st=ICON_STYLES.find(x=>x.id===CFG.iconStyle)||ICON_STYLES[0];
+  const raw=(ICONS[n]||'>_').slice(0,3);
+  const t=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const s=(inner)=>`<span class="ic-svg" aria-hidden="true"><svg viewBox="0 0 40 30" width="40" height="30" xmlns="http://www.w3.org/2000/svg">${inner}</svg></span>`;
+  switch(st.id){
+    case 'hex_chip':
+      return s(`<rect x="8" y="4" width="24" height="22" rx="2" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="3" y1="9" x2="8" y2="9" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="3" y1="15" x2="8" y2="15" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="3" y1="21" x2="8" y2="21" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="32" y1="9" x2="37" y2="9" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="32" y1="15" x2="37" y2="15" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<line x1="32" y1="21" x2="37" y2="21" stroke="#38bdf8" stroke-width="1.5"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#38bdf8">${t}</text>`);
+    case 'shield':
+      return s(`<path d="M20 2 L35 6 L33 19 Q27 26 20 29 Q13 26 7 19 L5 6 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="1.8"/>`+
+               `<path d="M20 5 L32 8 L30 18 Q25 23 20 26 Q15 23 10 18 L8 8 Z" fill="none" stroke="#93c5fd" stroke-width="0.7"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#fef08a">${t}</text>`);
+    case 'radar':
+      return s(`<rect width="40" height="30" rx="3" fill="#052e16"/>`+
+               `<circle cx="20" cy="15" r="12" fill="none" stroke="#22c55e" stroke-width="1.2"/>`+
+               `<circle cx="20" cy="15" r="7" fill="none" stroke="#16a34a" stroke-width="0.8" stroke-dasharray="2 2"/>`+
+               `<line x1="20" y1="3" x2="20" y2="27" stroke="#15803d" stroke-width="0.7"/>`+
+               `<line x1="8" y1="15" x2="32" y2="15" stroke="#15803d" stroke-width="0.7"/>`+
+               `<path d="M20 15 L29 7" stroke="#4ade80" stroke-width="1.4"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#86efac">${t}</text>`);
+    case 'nokia_lcd':
+      return s(`<rect x="2" y="2" width="36" height="26" rx="4" fill="#306230"/>`+
+               `<rect x="5" y="5" width="30" height="20" rx="1" fill="#8bac0f" stroke="#0f380f" stroke-width="1.2"/>`+
+               `<rect x="7" y="7" width="2" height="3" fill="#0f380f"/><rect x="10" y="6" width="2" height="4" fill="#0f380f"/>`+
+               `<rect x="29" y="6" width="4" height="3" fill="#0f380f"/>`+
+               `<text x="20" y="21" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#0f380f">${t}</text>`);
+    case 'terminal':
+      return s(`<rect x="2" y="2" width="36" height="26" rx="3" fill="#0c0c0c" stroke="#4b5563" stroke-width="1.2"/>`+
+               `<rect x="2" y="2" width="36" height="7" rx="2" fill="#1f2937"/>`+
+               `<circle cx="7" cy="5.5" r="1.4" fill="#ef4444"/><circle cx="11.5" cy="5.5" r="1.4" fill="#eab308"/><circle cx="16" cy="5.5" r="1.4" fill="#22c55e"/>`+
+               `<text x="20" y="21.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#00ff66">${t}</text>`);
+    case 'gear':
+      return s(`<polygon points="17,2 23,2 24,6 28,8 32,6 35,10 32,14 33,18 36,20 33,24 29,22 25,25 23,28 17,28 15,25 11,22 7,24 4,20 7,18 8,14 5,10 8,6 12,8 16,6" fill="#374151" stroke="#f59e0b" stroke-width="1.2"/>`+
+               `<circle cx="20" cy="15" r="8.5" fill="#111827" stroke="#f59e0b" stroke-width="1"/>`+
+               `<text x="20" y="18.2" text-anchor="middle" font-family="monospace" font-size="7.5" font-weight="bold" fill="#fbbf24">${t}</text>`);
+    case 'diamond':
+      return s(`<polygon points="20,1 38,15 20,29 2,15" fill="#facc15" stroke="#000" stroke-width="1.8"/>`+
+               `<polygon points="20,4.5 34,15 20,25.5 6,15" fill="none" stroke="#000" stroke-width="0.9"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#000">${t}</text>`);
+    case 'circuit':
+      return s(`<rect width="40" height="30" rx="3" fill="#064e3b"/>`+
+               `<path d="M2 8 H10 L14 12 M38 8 H30 L26 12 M2 22 H11 L15 18 M38 22 H29 L25 18" stroke="#34d399" stroke-width="1.2" fill="none"/>`+
+               `<circle cx="4" cy="8" r="2" fill="#fbbf24"/><circle cx="36" cy="8" r="2" fill="#fbbf24"/>`+
+               `<circle cx="4" cy="22" r="2" fill="#fbbf24"/><circle cx="36" cy="22" r="2" fill="#fbbf24"/>`+
+               `<rect x="11" y="9" width="18" height="12" rx="1.5" fill="#022c22" stroke="#6ee7b7" stroke-width="1"/>`+
+               `<text x="20" y="18" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#a7f3d0">${t}</text>`);
+    case 'scope':
+      return s(`<rect x="1" y="1" width="38" height="28" rx="3" fill="#022c22" stroke="#059669" stroke-width="1.5"/>`+
+               `<path d="M2 15 Q7 5 12 15 T22 15 T32 15 T38 15" fill="none" stroke="#10b981" stroke-width="1.2" opacity="0.55"/>`+
+               `<line x1="20" y1="2" x2="20" y2="28" stroke="#065f46" stroke-width="0.7" stroke-dasharray="2 2"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#34d399">${t}</text>`);
+    case 'gauge':
+      return s(`<rect width="40" height="30" rx="3" fill="#1e293b"/>`+
+               `<path d="M6 23 A14 14 0 0 1 34 23" fill="none" stroke="#94a3b8" stroke-width="2.2"/>`+
+               `<path d="M26 11 A14 14 0 0 1 34 23" fill="none" stroke="#ef4444" stroke-width="2.2"/>`+
+               `<line x1="20" y1="24" x2="29" y2="11" stroke="#facc15" stroke-width="1.6"/>`+
+               `<circle cx="20" cy="24" r="2.2" fill="#facc15"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#f8fafc">${t}</text>`);
+    case 'battery':
+      return s(`<rect x="2" y="5" width="32" height="20" rx="2" fill="#111827" stroke="#22c55e" stroke-width="1.8"/>`+
+               `<rect x="34" y="10" width="4" height="10" rx="1" fill="#22c55e"/>`+
+               `<rect x="4" y="7" width="6" height="16" fill="#166534"/>`+
+               `<rect x="11" y="7" width="6" height="16" fill="#166534"/>`+
+               `<text x="18" y="18.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#86efac">${t}</text>`);
+    case 'blueprint':
+      return s(`<rect width="40" height="30" fill="#1d4ed8"/>`+
+               `<path d="M0 7.5H40 M0 15H40 M0 22.5H40 M10 0V30 M20 0V30 M30 0V30" stroke="#93c5fd" stroke-width="0.45" opacity="0.6"/>`+
+               `<rect x="2" y="2" width="36" height="26" fill="none" stroke="#fff" stroke-width="1.1"/>`+
+               `<text x="20" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="#fff">${t}</text>`);
+    case 'folder':
+      return s(`<path d="M2 7 H14 L17 4 H36 Q38 4 38 6 V26 Q38 28 36 28 H4 Q2 28 2 26 Z" fill="#facc15" stroke="#854d0e" stroke-width="1.3"/>`+
+               `<line x1="2" y1="10" x2="38" y2="10" stroke="#ca8a04" stroke-width="1"/>`+
+               `<text x="20" y="22.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#1c1917">${t}</text>`);
+    case 'keycap':
+      return s(`<rect x="2" y="2" width="36" height="26" rx="4" fill="#9ca3af" stroke="#374151" stroke-width="1.2"/>`+
+               `<rect x="5" y="4" width="30" height="19" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>`+
+               `<text x="20" y="17.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#111827">${t}</text>`);
+    case 'stamp':
+      return s(`<rect x="2" y="3" width="36" height="24" rx="2" fill="#fff7ed" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3 1.5"/>`+
+               `<rect x="5" y="6" width="30" height="18" fill="none" stroke="#b91c1c" stroke-width="0.9"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#991b1b">${t}</text>`);
+    case 'stripes':
+      return s(`<rect width="40" height="30" fill="#facc15" stroke="#000" stroke-width="1.5"/>`+
+               `<path d="M-4 30 L8 0 M6 30 L18 0 M16 30 L28 0 M26 30 L38 0 M36 30 L48 0" stroke="#000" stroke-width="3" opacity="0.22"/>`+
+               `<rect x="6" y="7" width="28" height="16" fill="#000"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#facc15">${t}</text>`);
+    case 'crosshair':
+      return s(`<rect width="40" height="30" rx="3" fill="#0f172a"/>`+
+               `<circle cx="20" cy="15" r="10" fill="none" stroke="#f43f5e" stroke-width="1.3"/>`+
+               `<line x1="20" y1="2" x2="20" y2="9" stroke="#f43f5e" stroke-width="1.3"/>`+
+               `<line x1="20" y1="21" x2="20" y2="28" stroke="#f43f5e" stroke-width="1.3"/>`+
+               `<line x1="5" y1="15" x2="12" y2="15" stroke="#f43f5e" stroke-width="1.3"/>`+
+               `<line x1="28" y1="15" x2="35" y2="15" stroke="#f43f5e" stroke-width="1.3"/>`+
+               `<text x="20" y="18.2" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#fda4af">${t}</text>`);
+    case 'tag':
+      return s(`<path d="M2 5 H30 L38 15 L30 25 H2 Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>`+
+               `<circle cx="31.5" cy="15" r="2.2" fill="#fff" stroke="#92400e" stroke-width="1.2"/>`+
+               `<text x="17" y="18.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#78350f">${t}</text>`);
+    case 'pixel_art':
+      return s(`<rect x="3" y="2" width="34" height="26" rx="2" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>`+
+               `<rect x="7" y="5" width="26" height="14" fill="#c084fc" stroke="#1e1b4b" stroke-width="1"/>`+
+               `<rect x="9" y="22" width="3" height="5" fill="#facc15"/><rect x="14" y="22" width="3" height="5" fill="#facc15"/>`+
+               `<rect x="19" y="22" width="3" height="5" fill="#facc15"/><rect x="24" y="22" width="3" height="5" fill="#facc15"/>`+
+               `<rect x="29" y="22" width="3" height="5" fill="#facc15"/>`+
+               `<text x="20" y="15.5" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#1e1b4b">${t}</text>`);
+    case 'octo_bolt':
+      return s(`<polygon points="12,2 28,2 37,10 37,20 28,28 12,28 3,20 3,10" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/>`+
+               `<circle cx="20" cy="15" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1"/>`+
+               `<text x="20" y="18.5" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#f8fafc">${t}</text>`);
+    default:
+      return s(`<rect width="40" height="30" rx="3" fill="#0c0c0c"/><text x="20" y="19" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#00ff66">${t}</text>`);
+  }
+};
+
+const DEF_CFG={theme:'Win95 Klasik',fs:13,ff:FONTS[0].v,iconStyle:'hex_chip',hideCats:[],hideTools:[],custom:null};
+let CFG={...DEF_CFG};
+try{const s=localStorage.getItem('rt_cfg');if(s)CFG={...DEF_CFG,...JSON.parse(s)}}catch(e){}
+function saveCfg(){try{localStorage.setItem('rt_cfg',JSON.stringify(CFG))}catch(e){}}
+function applyCfg(){
+  const r=document.documentElement.style;
+  const pal=CFG.custom||THEMES[CFG.theme]||THEMES['Win95 Klasik'];
+  Object.entries(pal).forEach(([k,v])=>r.setProperty('--'+k,v));
+  r.setProperty('--fs',(CFG.fs||13)+'px');
+  r.setProperty('--ff',CFG.ff||FONTS[0].v);
+}
+function renderMenu(){
+  const cats=[...new Set(T.map(t=>t.c))];
+  let visCount=0;
+  const html=cats.map(c=>{
+    if(CFG.hideCats.includes(c))return'';
+    const items=T.map((t,i)=>t.c==c&&!CFG.hideTools.includes(t.n)?(visCount++,`<a class="ti" onclick="open_(${i})">${getLogoHtml(t.n,t.c,i)}<span>${t.n}</span></a>`):'').join('');
+    return items?`<fieldset><legend>${CAT_ICONS[c]||'/dir'} ${c}</legend><div class=g>${items}</div></fieldset>`:'';
+  }).join('');
+  $('#menu').innerHTML=(html||'<div class=out>Tüm araçlar gizlenmiş. Üstteki <b>⚙ Ayarlar</b> butonundan tekrar açabilirsiniz.</div>')+`<div style="text-align:center;margin-top:4px">Gösterilen: <b>${visCount}</b> / ${T.length} alet • %100 Çevrimdışı</div>`;
+}
+function openCfg(){
+  const idx=T.findIndex(t=>t.n==='Tema & Ayarlar');
+  if(idx>=0)open_(idx);
+}
+U('Ayarlar','Tema & Ayarlar',b=>{
+  const cats=[...new Set(T.map(t=>t.c))].filter(c=>c!=='Ayarlar');
+  const pal=CFG.custom||THEMES[CFG.theme]||THEMES['Win95 Klasik'];
+  b.innerHTML=`
+    <div class="cfg-sec"><b>🎨 Tema Özelleştirme</b>
+      <div class="cfg-row"><label>Hazır Tema:<br>
+        <select id="cTheme">${Object.keys(THEMES).map(k=>`<option value="${k}" ${CFG.theme===k&&!CFG.custom?'selected':''}>${k}</option>`).join('')}</select>
+      </label></div>
+      <div class="cfg-grid">
+        <label>Arka Plan <input type="color" id="pBg" value="${pal.bg}"></label>
+        <label>Pencere <input type="color" id="pWin" value="${pal.win}"></label>
+        <label>Başlık Bar <input type="color" id="pTb1" value="${pal.tb1}"></label>
+        <label>Yazı Rengi <input type="color" id="pTxt" value="${pal.txt}"></label>
+        <label>İkon Zemin <input type="color" id="pIcbg" value="${pal.icbg}"></label>
+        <label>İkon Yazı <input type="color" id="pIcfg" value="${pal.icfg}"></label>
+      </div>
+    </div>
+    <div class="cfg-sec"><b>🔤 Yazı Boyutu ve Tipi (${FONTS.length} çeşit)</b>
+      <div class="cfg-row"><label style="width:100%">Yazı Boyutu: <b id="fsVal">${CFG.fs}px</b><br>
+        <input type="range" id="cFs" min="10" max="20" step="1" value="${CFG.fs}" style="width:100%">
+      </label></div>
+      <div class="cfg-row"><label style="width:100%">Yazı Tipi:<br>
+        <select id="cFf" style="width:100%">${FONTS.map(f=>`<option value='${f.v}' ${CFG.ff===f.v?'selected':''}>${f.n}</option>`).join('')}</select>
+      </label></div>
+    </div>
+    <div class="cfg-sec"><b>🧩 Logo / İkon Tarzı (${ICON_STYLES.length} çeşit)</b>
+      <div class="cfg-row"><label style="width:100%">Logo Stili:<br>
+        <select id="cIcon" style="width:100%">${ICON_STYLES.map(s=>`<option value="${s.id}" ${CFG.iconStyle===s.id?'selected':''}>${s.n}</option>`).join('')}</select>
+      </label></div>
+      <div id="cIconPrev" style="display:flex;gap:8px;align-items:center;padding:6px;background:var(--out);border:1px inset #fff;margin-top:4px;overflow-x:auto"></div>
+    </div>
+    <div class="cfg-sec"><b>👁️ Kategori Gizle / Göster</b>
+      <div class="cfg-grid" id="cCats">${cats.map(c=>`<label class="cfg-item"><input type="checkbox" data-cat="${c}" ${CFG.hideCats.includes(c)?'checked':''}> ${c} (gizle)</label>`).join('')}</div>
+    </div>
+    <div class="cfg-sec"><b>🔧 Araç Gizle / Göster</b>
+      <input type="text" id="cSearch" placeholder="Araç ara..." style="width:100%">
+      <div class="cfg-list" id="cTools"></div>
+    </div>
+    <div class="cfg-row">
+      <button id="cShowAll">Tümünü Göster</button>
+      <button id="cReset">Varsayılana Dön</button>
+    </div>`;
+
+  const syncColors=(p)=>{
+    b.querySelector('#pBg').value=p.bg;b.querySelector('#pWin').value=p.win;
+    b.querySelector('#pTb1').value=p.tb1;b.querySelector('#pTxt').value=p.txt;
+    b.querySelector('#pIcbg').value=p.icbg;b.querySelector('#pIcfg').value=p.icfg;
+  };
+  b.querySelector('#cTheme').onchange=e=>{
+    CFG.theme=e.target.value;CFG.custom=null;applyCfg();saveCfg();
+    syncColors(THEMES[CFG.theme]);
+  };
+  const onCol=()=>{
+    const base=THEMES[CFG.theme]||THEMES['Win95 Klasik'];
+    CFG.custom={...base,bg:b.querySelector('#pBg').value,bg2:b.querySelector('#pBg').value,win:b.querySelector('#pWin').value,btn:b.querySelector('#pWin').value,tb1:b.querySelector('#pTb1').value,tb2:b.querySelector('#pTb1').value,txt:b.querySelector('#pTxt').value,icbg:b.querySelector('#pIcbg').value,icfg:b.querySelector('#pIcfg').value};
+    applyCfg();saveCfg();
+  };
+  ['#pBg','#pWin','#pTb1','#pTxt','#pIcbg','#pIcfg'].forEach(id=>b.querySelector(id).oninput=onCol);
+
+  b.querySelector('#cFs').oninput=e=>{
+    CFG.fs=+e.target.value;b.querySelector('#fsVal').textContent=CFG.fs+'px';applyCfg();saveCfg();
+  };
+  b.querySelector('#cFf').onchange=e=>{
+    CFG.ff=e.target.value;applyCfg();saveCfg();
+  };
+  const drawIconPrev=()=>{
+    const samples=[['Hesap Makinesi','Hesap',0],['Ohm Kanunu (bilinmeyen=0)','Elektrik',1],['Pusula','Sensör',2],['Otomatik APK YML Oluşturucu','APK / YML',3]];
+    b.querySelector('#cIconPrev').innerHTML=samples.map(([n,c,i])=>getLogoHtml(n,c,i)).join('');
+  };
+  b.querySelector('#cIcon').onchange=e=>{
+    CFG.iconStyle=e.target.value;saveCfg();renderMenu();drawIconPrev();
+  };
+  drawIconPrev();
+  b.querySelectorAll('input[data-cat]').forEach(el=>el.onchange=()=>{
+    const c=el.dataset.cat;
+    if(el.checked){if(!CFG.hideCats.includes(c))CFG.hideCats.push(c)}else CFG.hideCats=CFG.hideCats.filter(x=>x!==c);
+    saveCfg();renderMenu();
+  });
+  const drawTools=(q='')=>{
+    const l=q.toLowerCase();
+    const el=b.querySelector('#cTools');
+    el.innerHTML=T.filter(t=>t.n!=='Tema & Ayarlar'&&t.n.toLowerCase().includes(l)).map(t=>
+      `<label class="cfg-item"><input type="checkbox" data-tn="${t.n.replace(/"/g,'&quot;')}" ${CFG.hideTools.includes(t.n)?'checked':''}> <span>[${t.c}] ${t.n}</span></label>`
+    ).join('');
+    el.querySelectorAll('input[data-tn]').forEach(cb=>cb.onchange=()=>{
+      const n=cb.dataset.tn;
+      if(cb.checked){if(!CFG.hideTools.includes(n))CFG.hideTools.push(n)}else CFG.hideTools=CFG.hideTools.filter(x=>x!==n);
+      saveCfg();renderMenu();
+    });
+  };
+  b.querySelector('#cSearch').oninput=e=>drawTools(e.target.value);
+  drawTools();
+
+  b.querySelector('#cShowAll').onclick=()=>{
+    CFG.hideCats=[];CFG.hideTools=[];saveCfg();renderMenu();
+    b.querySelectorAll('input[data-cat]').forEach(cb=>cb.checked=false);
+    drawTools(b.querySelector('#cSearch').value);
+  };
+  b.querySelector('#cReset').onclick=()=>{
+    CFG={...DEF_CFG,hideCats:[],hideTools:[]};saveCfg();applyCfg();renderMenu();openCfg();
+  };
+});
+
+applyCfg();renderMenu();
+function open_(i){CL.forEach(f=>f());CL=[];const t=T[i];$('#menu').parentNode.style.display='none';$('#win').style.display='';$('#wt').textContent=getIcon(t.n,t.c)+' '+t.n;const b=$('#wb');b.innerHTML='';if(t.ui)t.ui(b);else{b.innerHTML=t.f.map(fld).join('')+'<button>Hesapla</button><button type="button" id="btnCpOut">Sonucu Kopyala</button><div class=out></div>';const run=()=>{const v=[...b.querySelectorAll('input,select')].map(x=>x.value),n=v.map(x=>P(String(x).replace(',','.')));try{b.querySelector('.out').textContent=t.fn(v,n)}catch(e){b.querySelector('.out').textContent='Hata: değerleri kontrol edin'}};b.querySelector('button').onclick=run;b.querySelector('#btnCpOut').onclick=()=>copyText(b.querySelector('.out').textContent,b.querySelector('#btnCpOut'));b.querySelectorAll('input,select').forEach(x=>{x.oninput=()=>{if(x.type=='number'||x.tagName=='SELECT')run()};x.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();run()}}});run()}scrollTo(0,0)}
+function back(){CL.forEach(f=>f());CL=[];$('#win').style.display='none';$('#menu').parentNode.style.display=''}
+try{localStorage.rt_v=(+localStorage.rt_v||12340)+1;$('#cnt').textContent=String(localStorage.rt_v).padStart(7,'0')}catch(e){$('#cnt').textContent='0012345'}
+
+// ---- ANA EKRANA EKLE ----
+let dp;const ad=$('#ad'),sa=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(!sa){ad.style.display='';ad.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=0}else $('#hint').style.display=''};}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>ad.style.display='none');
+try{const m={name:'Süper Alet Çantası',short_name:'Aletler',display:'standalone',background_color:'#008080',theme_color:'#008080',start_url:location.href,icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#008080"/><text y=".9em" font-size="80" x="10">🛠</text></svg>'),sizes:'any',type:'image/svg+xml'}]};const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/json'}));document.head.appendChild(l)}catch(e){}
+</script></body></html>
